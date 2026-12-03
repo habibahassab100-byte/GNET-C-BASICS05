@@ -1,4 +1,7 @@
-﻿namespace GNET_C_BASICS05
+﻿using System.ComponentModel;
+using System.Security.Principal;
+
+namespace GNET_C_BASICS05
 {
     #region Question 1 
     public struct DeliveryAddress
@@ -10,7 +13,28 @@
     public class Customer
     {
         public string Name;
-    } 
+    }
+    #endregion
+    #region Question 2
+    public struct Shipment
+    {
+        private string description;
+        private double weight;
+        private decimal deliveryFee;
+        // for example we use public properties to encapsulate the fields and add validation logic
+        public double Weight
+        {
+            get { return weight; }
+
+            set
+            {
+                if (value > 0)
+                {
+                    weight = value;
+                }
+            }
+        }
+    }
     #endregion
 
     internal class Program
@@ -20,27 +44,38 @@
 
             #region Question 1
 
-            DeliveryAddress address1 = new DeliveryAddress();
-            address1.City = "Cairo";
+            //DeliveryAddress address1 = new DeliveryAddress();
+            //address1.City = "Cairo";
 
-            DeliveryAddress address2 = address1;
+            //DeliveryAddress address2 = address1;
 
-            address2.City = "Alexandria";
+            //address2.City = "Alexandria";
 
-            Console.WriteLine(address1.City);
-            Console.WriteLine(address2.City);
+            //Console.WriteLine(address1.City);
+            //Console.WriteLine(address2.City);
 
-            Customer customer1 = new Customer();
-            customer1.Name = "Habiba";
+            //Customer customer1 = new Customer();
+            //customer1.Name = "Habiba";
 
-            Customer customer2 = customer1;
+            //Customer customer2 = customer1;
 
-            customer2.Name = "Sara";
+            //customer2.Name = "Sara";
 
-            Console.WriteLine(customer1.Name);
+            //Console.WriteLine(customer1.Name);
             #endregion
 
+            #region Question 2
+            // a)  Identify at least three problems with this design from an encapsulation perspective.
+            //pour Encapsulation
+            //No validation
+            //No data protection
+            // b) How can private fields and public properties improve this design?
+            //We can improve this design by making the fields private instead of public, so that no one can change the data directly from outside the struct.
+            //Then, we can use public properties with get and set to control how the data is accessed and modified.
+            //We can also add validation inside the properties to make sure that only valid values are accepted,
+            //such as preventing negative weights or delivery fees.
 
-        }
+            #endregion
+    }
     }
 }
